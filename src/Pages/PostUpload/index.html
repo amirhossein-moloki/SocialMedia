@@ -142,7 +142,50 @@
 
 
     <!-- Scripts -->
-    <script src="/src/Functions/index.js"></script>
+    <script type="module">
+        import { api } from '/src/Functions/api.js';
+
+        const uploadButton = document.getElementById('upload-button');
+        const descriptionInput = document.getElementById('post-description');
+        const hashtagsInput = document.getElementById('post-hashtags');
+        const fileInput = document.getElementById('file-upload-input');
+
+        uploadButton.addEventListener('click', async () => {
+            const description = descriptionInput.value;
+            const hashtags = hashtagsInput.value.split(',').map(h => h.trim()).filter(h => h);
+            const file = fileInput.files[0];
+
+            if (!description || !file) {
+                alert('Please provide a description and select a file.');
+                return;
+            }
+
+            // In a real app, you would typically upload the file to a cloud storage
+            // and get a URL back. For this example, we'll just pretend
+            // the API can handle the file directly or we'd send a placeholder URL.
+            const imageUrl = '/public/images/new-post-placeholder.jpg'; // Placeholder
+
+            try {
+                const postData = {
+                    content: description,
+                    imageUrl,
+                    hashtags,
+                };
+
+                await api.createPost(postData);
+
+                alert('Post created successfully!');
+                window.location.href = '/index.html';
+
+            } catch (error) {
+                alert('Failed to create post: ' + error.message);
+                if (error.message.includes('401')) { // Unauthorized
+                    window.location.href = '/src/Pages/Auth/Login/index.html';
+                }
+            }
+        });
+
+    </script>
 
 </body>
 

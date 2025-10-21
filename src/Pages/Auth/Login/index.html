@@ -88,6 +88,29 @@
     </div>
 
     </form>
+
+    <script type="module">
+        import { api } from '/src/Functions/api.js';
+
+        const loginForm = document.getElementById('auth-form');
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const usernameOrEmail = document.getElementById('register_username').value;
+            const password = document.getElementById('register_password').value;
+
+            try {
+                const response = await api.login({ email: usernameOrEmail, password });
+                if (response.token) {
+                    api.setToken(response.token);
+                    window.location.href = '/index.html';
+                }
+            } catch (error) {
+                alert('Login failed: ' + error.message);
+            }
+        });
+    </script>
 </body>
 
 </html>

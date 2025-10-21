@@ -200,72 +200,50 @@
 
         <!-- Content -->
         <section id="bookmarks-container" class="flex flex-wrap gap-4">
-
-            <!-- Reels -->
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-7.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
-
-            <!-- Reels -->
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-2.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
-            <!-- Reels -->
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-5.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
-
-
-            <!-- Reels -->
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-3.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
-
-            <!-- Reels -->
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-8.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
-            <!-- Reels -->
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-9.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
-
-            <article class="reels">
-                <span class="absolute z-10 w-8 text-white slides-icon">
-                    <img src="/public/images/video.svg" class="w-10 h-10" alt="">
-                </span>
-                <img src="/public/images/feed-10.jpg" class="object-cover" alt="">
-                <div class="reel-shade"></div>
-            </article>
+            <!-- Bookmarked posts will be dynamically inserted here -->
         </section>
-
-
-        <section id="bookmark-content"></section>
     </main>
+
+    <script type="module">
+        import { api } from '/src/Functions/api.js';
+
+        const bookmarksContainer = document.getElementById('bookmarks-container');
+
+        const renderBookmarks = (posts) => {
+            bookmarksContainer.innerHTML = ''; // Clear static content
+            if (posts.length === 0) {
+                bookmarksContainer.innerHTML = '<p>You have no bookmarked posts yet.</p>';
+                return;
+            }
+
+            posts.forEach(post => {
+                const postElement = `
+                    <article class="reels">
+                        ${post.imageUrl ? `<img src="${post.imageUrl}" class="object-cover" alt="Bookmarked post">` : `<div class="p-4 bg-gray-200"><p>${post.content}</p></div>`}
+                        <div class="reel-shade"></div>
+                    </article>
+                `;
+                bookmarksContainer.insertAdjacentHTML('beforeend', postElement);
+            });
+        };
+
+        const loadBookmarks = async () => {
+            if (!api.getToken()) {
+                window.location.href = '/src/Pages/Auth/Login/index.html';
+                return;
+            }
+
+            try {
+                const bookmarkedPosts = await api.getBookmarks();
+                renderBookmarks(bookmarkedPosts);
+            } catch (error) {
+                console.error('Failed to load bookmarks:', error);
+                alert('Could not load your bookmarks.');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', loadBookmarks);
+    </script>
 
 </body>
 

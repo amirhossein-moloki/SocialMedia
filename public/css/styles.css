@@ -1,13 +1,31 @@
 /* Application styling codes */
 
+:root {
+  --primary-background: #f1f1f1;
+  --secondary-background: #ffffff;
+  --primary-text: #1c1c1c;
+  --secondary-text: #898989;
+  --theme-transition: all 0.3s ease;
+}
+
+.dark {
+  --primary-background: #18191a;
+  --secondary-background: #242526;
+  --primary-text: #e4e6eb;
+  --secondary-text: #b0b3b8;
+}
+
 body {
     font-family: "Poppins-Regular";
     min-height: screen;
-    background: #f1f1f1;
+    background: var(--primary-background);
+    color: var(--primary-text);
+    transition: var(--theme-transition);
 }
 
 header {
-    background: white;
+    background: var(--secondary-background);
+    transition: var(--theme-transition);
 }
 
 
@@ -56,6 +74,11 @@ header {
 }
 
 /* Right Sidebar (Messages) */
+#right-sidebar section {
+    background: var(--secondary-background);
+    transition: var(--theme-transition);
+}
+
 #right-sidebar {
     min-width: 300px;
     height: 950px;
@@ -63,11 +86,11 @@ header {
 }
 
 .twitter-name {
-    color: #1c1c1c;
+    color: var(--primary-text);
 }
 
 .profile-card {
-    background: white;
+    background: var(--secondary-background);
     border-radius: 6px;
     display: flex;
     align-items: center;
@@ -76,7 +99,7 @@ header {
 }
 
 #sidebar-links {
-    background: white;
+    background: var(--secondary-background);
     border-radius: 6px;
 }
 
@@ -87,7 +110,7 @@ header {
     gap: 10px;
     align-items: center;
     transition: all ease 200ms;
-    color: #1c1c1c;
+    color: var(--primary-text);
 
 }
 
@@ -219,7 +242,7 @@ main {
     width: 100%;
     height: 42px;
     border-radius: 25px;
-    background: white;
+    background: var(--secondary-background);
     margin: 24px 0 0;
     position: relative;
 }
@@ -252,7 +275,7 @@ main {
 
 .feed-card {
     padding: 8px;
-    background: white;
+    background: var(--secondary-background);
     border-radius: 16px;
     margin: 12px auto;
 }
@@ -355,7 +378,7 @@ main {
 }
 
 .request-card {
-    background: white;
+    background: var(--secondary-background);
     border-radius: 8px;
     padding: 12px;
     margin: 12px 0;

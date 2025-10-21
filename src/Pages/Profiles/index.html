@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="/public/css/index.css">
+    <link rel="stylesheet" href="/public/css/styles.css">
+    <link rel="stylesheet" href="/public/css/profile.css">
+</head>
+
+<body>
+
+    <!-- Header/navbar -->
+    <header>
+        <nav class="w-full flex-between  py-5 container">
+            <div>
+                <a href="/index.html" class="logo text-xl">
+                    nokoSocial
+                </a>
+            </div>
+            <div class="relative search-box rounded-xl flex items-center">
+                <span class="absolute search-icon top-2-5 left-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+
+                </span>
+                <input placeholder="Search in Neko Social .." type="text" class="bg-transparent px-8 w-full h-full">
+            </div>
+            <div class="flex gap-6 items-center">
+                <a  class="create-button bg-indigo-600" href="/src/Pages/PostUpload/index.html">
+                    Create
+                </a>
+                <div class="w-12 h-12 rounded-full overflow-hidden rounded-full">
+                    <button id="profileButton" class="w-full h-full bg-transparent border-none">
+                        <img src="/public/images/profile-8.jpg" class="object-cover" alt="profile cover">
+                    </button>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main id="profile-container" class="container flex">
+        <!-- Content -->
+        <section id="profile-content" class="profile-content">
+
+            <!-- Profile -->
+            <div id="profile-details-card" class="shadow">
+                <p id="loading-message">Loading profile...</p>
+                <!-- Profile data will be injected here -->
+            </div>
+
+            <!-- Feeds/Posts -->
+            <div id="profile-feeds">
+                <header id="buttons-container" class="flex items-center">
+                    <!-- Tabs for posts, etc. can be added here -->
+                </header>
+                <main id="feeds-container">
+                    <!-- User's posts will be injected here -->
+                </main>
+            </div>
+
+        </section>
+
+        <!-- Sidebar (can be kept static or updated as well) -->
+        <aside class="profile-sidebar">
+            <!-- Sidebar content from the original file can be placed here -->
+        </aside>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { api } from '/src/Functions/api.js';
+
+        const profileDetailsCard = document.getElementById('profile-details-card');
+        const feedsContainer = document.getElementById('feeds-container');
+        const loadingMessage = document.getElementById('loading-message');
+
+        const renderUserProfile = (user) => {
+            profileDetailsCard.innerHTML = `
+                <header class="profile-header">
+                    <img src="${user.profile.cover || '/public/images/feed-6.jpg'}" class="absolute cover z-0" alt="Cover photo">
+                    <span class="profile-pic-card">
+                        <img src="${user.profile.avatar || '/public/images/profile-default.png'}" class="profile-pic" alt="Profile picture">
+                    </span>
+                </header>
+                <main class="profile-main">
+                    <div class="flex justify-between">
+                        <div>
+                            <h4 id="profile-username" class="text-xl font-Poppins-Bold">${user.username}</h4>
+                            <p id="profile-id">@${user.username}</p>
+                            <p class="mt-4" id="profile-caption">${user.profile.bio || ''}</p>
+                            <!-- Additional details like follower counts would be added here -->
+                        </div>
+                        <div>
+                            <!-- Follow/Unfollow/Manage buttons would go here -->
+                        </div>
+                    </div>
+                </main>
+            `;
+        };
+
+        const loadUserProfile = async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const userId = urlParams.get('id');
+
+            if (!userId) {
+                profileDetailsCard.innerHTML = '<p class="error">User ID not found in URL.</p>';
+                return;
+            }
+
+            try {
+                const user = await api.getUserProfile(userId);
+                renderUserProfile(user);
+                // You could also load the user's posts here
+            } catch (error) {
+                console.error('Failed to load user profile:', error);
+                loadingMessage.textContent = 'Failed to load profile.';
+                profileDetailsCard.innerHTML = `<p class="error">Could not load profile for user ID: ${userId}.</p>`;
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', loadUserProfile);
+    </script>
+
+</body>
+
+</html>
